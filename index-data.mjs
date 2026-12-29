@@ -1,14 +1,12 @@
 import 'dotenv/config';
 import { Pinecone } from '@pinecone-database/pinecone';
-import OpenAI from 'openai';
+import { embedText, EMBEDDING_DIMENSIONS } from './gemini.js';
 import { portfolioData } from './portfolio-data.js';
 
 // Initialize clients
 const pinecone = new Pinecone({ apiKey: process.env.PINECONE_API_KEY });
 const indexName = process.env.PINECONE_INDEX_NAME || 'portfolio-rag';
 const index = pinecone.index(indexName);
-
-const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 
 function splitText(text, maxLength = 500) {
 	if (!text) return [];
@@ -146,17 +144,11 @@ async function main() {
 		const chunk = validChunks[i];
 		try {
 			console.log(`Embedding chunk ${i + 1}/${validChunks.length}: "${chunk.text.substring(0, 70)}..."`);
-			const result = await openai.embeddings.create({
-				model: "text-embedding-3-small",
-				input: chunk.text,
-				dimensions: 1024
-			});
-
-			console.log("Fetch success: ", result.data[0].embedding)
+			const values = await embedText(chunk.text);
 
 			allVectors.push({
 				id: `portfolio-v2-doc-${i}`,
-				values: result.data[0].embedding,
+				values,
 				metadata: { text: chunk.text, source: chunk.source },
 			});
 
@@ -170,6 +162,16 @@ async function main() {
 	}
 
 	console.log('\nAll embeddings generated successfully. Storing vectors in Pinecone...');
+
+	// Create the index if it doesn't exist (unused free-plan indexes can be removed)
+	await pinecone.createIndex({
+		name: indexName,
+		dimension: EMBEDDING_DIMENSIONS,
+		metric: 'cosine',
+		spec: { serverless: { cloud: 'aws', region: 'us-east-1' } },
+		suppressConflicts: true,
+		waitUntilReady: true
+	});
 
 	// Upsert vectors to Pinecone in batches
 	for (let i = 0; i < allVectors.length; i += 100) {

@@ -1,21 +1,19 @@
 // api/chat.js
 import 'dotenv/config';
 import { Pinecone } from '@pinecone-database/pinecone';
-import OpenAI from 'openai';
+import { genAI, embedText, CHAT_MODEL } from '../gemini.js';
 
 // Validate environment variables
 if (!process.env.PINECONE_API_KEY) {
     console.error('PINECONE_API_KEY is not set');
 }
-if (!process.env.OPENAI_API_KEY) {
-    console.error('OPENAI_API_KEY is not set');
+if (!process.env.GOOGLE_AI_API_KEY) {
+    console.error('GOOGLE_AI_API_KEY is not set');
 }
 
 const pinecone = new Pinecone({ apiKey: process.env.PINECONE_API_KEY });
 const indexName = process.env.PINECONE_INDEX_NAME || 'portfolio-rag';
 const index = pinecone.index(indexName);
-
-const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 
 export default async function handler(req, res) {
     const allowedOrigins = [
@@ -41,7 +39,7 @@ export default async function handler(req, res) {
         try {
             console.log('Environment check:', {
                 hasPineconeKey: !!process.env.PINECONE_API_KEY,
-                hasOpenAIKey: !!process.env.OPENAI_API_KEY,
+                hasGoogleKey: !!process.env.GOOGLE_AI_API_KEY,
                 indexName: indexName
             });
 
@@ -57,33 +55,22 @@ export default async function handler(req, res) {
             if (conversationHistory && conversationHistory.length > 0) {
                 const historyText = conversationHistory.map(item => `${item.role}: ${item.text}`).join('\n');
 
-                const rephraseResponse = await openai.chat.completions.create({
-                    model: "gpt-4o-mini",
-                    messages: [
-                        {
-                            role: "system",
-                            content: "Given the following conversation history and a follow-up question, rephrase the follow-up question to be a standalone question."
-                        },
-                        {
-                            role: "user",
-                            content: `Chat History:\n${historyText}\n\nFollow Up Input: ${prompt}`
-                        }
-                    ]
+                const rephraseResponse = await genAI.models.generateContent({
+                    model: CHAT_MODEL,
+                    contents: `Chat History:\n${historyText}\n\nFollow Up Input: ${prompt}`,
+                    config: {
+                        systemInstruction: "Given the following conversation history and a follow-up question, rephrase the follow-up question to be a standalone question. Reply with only the rephrased question."
+                    }
                 });
 
-                const rephrased = rephraseResponse.choices[0]?.message?.content?.trim();
+                const rephrased = rephraseResponse.text?.trim();
                 if (rephrased) {
                     standaloneQuestion = rephrased;
                 }
             }
 
             // 2. Embed the user's question
-            const embeddingResponse = await openai.embeddings.create({
-                model: "text-embedding-3-small",
-                input: standaloneQuestion,
-                dimensions: 1024
-            });
-            const embedding = embeddingResponse.data[0].embedding;
+            const embedding = await embedText(standaloneQuestion);
 
             // 3. Retrieve relevant documents from Pinecone
             const queryResponse = await index.query({
@@ -122,20 +109,17 @@ export default async function handler(req, res) {
         `;
 
             // 5. Generate and stream the response
-            const stream = await openai.chat.completions.create({
-                model: "gpt-4o-mini",
-                messages: [
-                    { role: "system", content: systemPrompt },
-                    { role: "user", content: standaloneQuestion }
-                ],
-                stream: true,
+            const stream = await genAI.models.generateContentStream({
+                model: CHAT_MODEL,
+                contents: standaloneQuestion,
+                config: { systemInstruction: systemPrompt }
             });
 
             res.setHeader('Content-Type', 'text/plain; charset=utf-8');
             res.setHeader('Transfer-Encoding', 'chunked');
 
             for await (const chunk of stream) {
-                const content = chunk.choices[0]?.delta?.content || '';
+                const content = chunk.text || '';
                 if (content) {
                     res.write(content);
                 }

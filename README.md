@@ -1,6 +1,6 @@
 # Aditya Rakshit - Interactive AI Portfolio
 
-Welcome to my interactive AI portfolio — a terminal-style experience powered by a custom Retrieval-Augmented Generation (RAG) pipeline. The integrated AI assistant, Zuko, uses Google Gemini 1.5 Flash and a Pinecone vector database to deliver intelligent, context-aware responses about my work, background, and projects.
+Welcome to my interactive AI portfolio — a terminal-style experience powered by a custom Retrieval-Augmented Generation (RAG) pipeline. The integrated AI assistant, Zuko, uses Google Gemini 3.5 Flash-Lite and a Pinecone vector database to deliver intelligent, context-aware responses about my work, background, and projects.
 
 ![Portfolio Screenshot](Terminal.png)
 
@@ -8,7 +8,7 @@ Welcome to my interactive AI portfolio — a terminal-style experience powered b
 
 ## Key Features
 
-* **🤖 AI-Powered Assistant — Zuko leverages Google Gemini 1.5 Flash and a Pinecone vector database through a RAG pipeline, enabling accurate, grounded responses based on my actual professional data rather than generic outputs.
+* **🤖 AI-Powered Assistant — Zuko leverages Google Gemini 3.5 Flash-Lite and a Pinecone vector database through a RAG pipeline, enabling accurate, grounded responses based on my actual professional data rather than generic outputs.
 * **💻 Dual Interface**: Explore the portfolio in two unique ways:
     * **Terminal View**: A retro, command-line interface where you can navigate using commands like help, projects, and skills.
     * **Standard GUI View**: A modern, visually rich layout for traditional browsing.
@@ -27,7 +27,7 @@ When you ask Zuko a question, it doesn’t simply rely on a large language model
 1.  **Query Embedding**: Your question is converted into a numerical vector (an embedding).
 2.  **Vector Search**: The system searches the **Pinecone** database for semantically similar pieces of data from my portfolio (experience, projects, skills, etc.).
 3.  **Context Augmentation**: The retrieved information is merged with your original question to form a context-rich prompt.
-4.  **LLM Generation**: This enhanced prompt is sent to **gemini-2.5-flash-lite**, which produces a detailed, relevant response grounded in that data.
+4.  **LLM Generation**: This enhanced prompt is sent to **gemini-3.5-flash-lite**, which produces a detailed, relevant response grounded in that data.
 
 This pipeline ensures that the assistant’s answers are factual, insightful, and tailored to my portfolio — making Zuko a true expert on my work.
 ---
@@ -38,7 +38,7 @@ This pipeline ensures that the assistant’s answers are factual, insightful, an
 * **Frontend**: HTML5, CSS3, Vanilla JavaScript
 * **Styling**: Tailwind CSS
 * **AI & Data Pipeline**:
-    * **LLM**: Google Gemini 1.5 Flash
+    * **LLM**: Google Gemini 3.5 Flash-Lite
     * **Vector Database**: Pinecone
     * **Backend**: Vercel Serverless Functions
 
