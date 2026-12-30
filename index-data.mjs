@@ -1,12 +1,12 @@
 import 'dotenv/config';
 import { Pinecone } from '@pinecone-database/pinecone';
-import { embedText, EMBEDDING_DIMENSIONS } from './gemini.js';
+import { embedText, EMBEDDING_DIMENSIONS, PINECONE_NAMESPACE } from './gemini.js';
 import { portfolioData } from './portfolio-data.js';
 
 // Initialize clients
 const pinecone = new Pinecone({ apiKey: process.env.PINECONE_API_KEY });
 const indexName = process.env.PINECONE_INDEX_NAME || 'portfolio-rag';
-const index = pinecone.index(indexName);
+const index = pinecone.index(indexName).namespace(PINECONE_NAMESPACE);
 
 function splitText(text, maxLength = 500) {
 	if (!text) return [];
@@ -57,11 +57,11 @@ async function main() {
 
 	// 'Experience' section
 	(portfolioData.experience || []).forEach(exp => {
-		const description = `Aditya Rakshit's work experience includes the role of ${exp.role} at ${exp.company}. Key responsibilities and achievements include: ${exp.desc.join(' ')}`;
+		const description = `Aditya Rakshit's work experience includes the role of ${exp.role} at ${exp.company} (${exp.period}). Key responsibilities and achievements include: ${exp.desc.join(' ')}`;
 		splitText(description).forEach(chunk => {
 			chunks.push({
 				text: chunk,
-				source: `Experience: ${exp.role} at ${exp.company}`
+				source: `Experience: ${exp.role} at ${exp.company} (${exp.period})`
 			});
 		});
 	});
@@ -71,13 +71,13 @@ async function main() {
 	(portfolioData.projects || []).forEach(proj => {
 		console.log(`Processing project: ${proj.name}`);
 		const cleanDescription = proj.desc.map(d => d.replace(/<[^>]*>/g, '')).join(' ');
-		const text = `Aditya Rakshit's project "${proj.name}", built using ${proj.tech}, is described as follows: ${cleanDescription}`;
+		const text = `Aditya Rakshit's project "${proj.name}" (${proj.date}), built using ${proj.tech}, is described as follows: ${cleanDescription}`;
 		const projectChunks = splitText(text);
 		console.log(`   -> Generated ${projectChunks.length} chunks for ${proj.name}`);
 		projectChunks.forEach(chunk => {
 			chunks.push({
 				text: chunk,
-				source: `Project: ${proj.name}`
+				source: `Project: ${proj.name} (${proj.date})`
 			});
 		});
 	});
@@ -85,7 +85,7 @@ async function main() {
 	// 'Leadership' section
 	(portfolioData.leadership || []).forEach(lead => {
 		const points = lead.points.join(' ');
-		const text = `Aditya Rakshit's leadership experience includes the role of ${lead.role} at ${lead.org}. Key accomplishments include: ${points}`;
+		const text = `Aditya Rakshit's leadership experience includes the role of ${lead.role} at ${lead.org} (${lead.period}). Key accomplishments include: ${points}`;
 		splitText(text).forEach(chunk => {
 			chunks.push({
 				text: chunk,
@@ -179,6 +179,10 @@ async function main() {
 		await index.upsert(batch);
 		console.log(`Upserted batch ${Math.floor(i / 100) + 1} to Pinecone.`);
 	}
+
+	// Remove leftovers from a previous, longer version of the portfolio
+	const leftoverIds = Array.from({ length: 100 }, (_, i) => `portfolio-v2-doc-${allVectors.length + i}`);
+	await index.deleteMany(leftoverIds);
 
 	console.log('✅ Successfully indexed all portfolio data!');
 }

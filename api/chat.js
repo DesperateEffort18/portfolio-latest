@@ -1,7 +1,7 @@
 // api/chat.js
 import 'dotenv/config';
 import { Pinecone } from '@pinecone-database/pinecone';
-import { genAI, embedText, withRetry, CHAT_MODEL } from '../gemini.js';
+import { genAI, embedText, withRetry, CHAT_MODEL, PINECONE_NAMESPACE } from '../gemini.js';
 
 // Validate environment variables
 if (!process.env.PINECONE_API_KEY) {
@@ -13,7 +13,7 @@ if (!process.env.GOOGLE_AI_API_KEY) {
 
 const pinecone = new Pinecone({ apiKey: process.env.PINECONE_API_KEY });
 const indexName = process.env.PINECONE_INDEX_NAME || 'portfolio-rag';
-const index = pinecone.index(indexName);
+const index = pinecone.index(indexName).namespace(PINECONE_NAMESPACE);
 
 export default async function handler(req, res) {
     const allowedOrigins = [
@@ -75,7 +75,7 @@ export default async function handler(req, res) {
             // 3. Retrieve relevant documents from Pinecone
             const queryResponse = await withRetry(() => index.query({
                 vector: embedding,
-                topK: 25, // enough to cover the whole portfolio (21 chunks)
+                topK: 50, // enough to cover the whole portfolio
                 includeMetadata: true,
             }));
 

@@ -3,15 +3,25 @@
 export const portfolioData = {
     about: `I'm a Computer Science and Economics student at UMass Amherst passionate about building intelligent systems that make a real impact. My work blends software engineering, data-driven decision-making, and AI innovation—from developing generative AI agents to designing campus-wide platforms that help students make smarter choices.\n\nWhether I'm leading a team project or crafting a full-stack application, I enjoy solving complex problems through clean design, collaboration, and creativity. My goal is to keep building tools that bridge human insight with machine intelligence.`,
     education: [
-        { school: "University of Massachusetts Amherst", degree: "Bachelors of Science in Computer Science, Bachelor of Arts in Economics", details: "Expected May 2027 | GPA: 3.91/4.0" },
+        { school: "University of Massachusetts Amherst", degree: "Bachelors of Science in Computer Science, Bachelor of Arts in Economics", details: "Expected January 2028 | GPA: 3.85/4.0 | Relevant Coursework: Object Oriented Programming, Machine Learning, Programming in C, Discrete Mathematics, Data Structures and Algorithms, Multivariate Calculus, Linear Algebra, Microeconomics, Macroeconomics, Programming Methodologies, Reasoning under Uncertainty" },
     ],
     experience: [
         {
+            role: "AI and Analytics Intern",
+            company: "Cognizant",
+            period: "June 2026 - August 2026",
+            desc: [
+                "Developed a full-stack Python-based ITSM Data Analytics Platform using Plotly Dash to transform massive ServiceNow ticket exports into actionable insights, providing real-time data visualization dashboards that optimized workflow bottlenecks.",
+                "Engineered a two-pass AI classification and Retrieval-Augmented Generation (RAG) engine using the Claude API to semantically categorize complex IT tickets into root-cause themes, caching vector embeddings and results in SQLite to heavily reduce API latency.",
+                "Built robust data ingestion pipelines using pandas to merge static Excel exports with live SNOW Mirror SQL Server data, enabling automated SLA compliance tracking and culminating in an accelerated full-time job offer."
+            ]
+        },
+        {
             role: "AI Intern – Alxcelerate Program",
             company: "USEReady",
-            period: "July 2025 - Present",
+            period: "June 2025 - August 2025",
             desc: [
-                "Designed and deployed production-ready generative AI agents using LangChain, OpenAI APIs, and Lyzr Studio, automating internal workflows and improving efficiency by 40%.",
+                "Designed and deployed production-ready generative AI agents using LangChain, OpenAI APIs, and Lyzr Studio to automate complex document processing pipelines, streamlining internal workflows and improving operational efficiency by 40%.",
                 "Delivered an executive-level AI solution pitch demonstrating applied LLM orchestration, prompt engineering, and measurable business ROI.",
                 "Completed 80+ hours of training in AI agent development, cloud-based deployment (AWS), and enterprise AI applications."
             ]
@@ -21,12 +31,12 @@ export const portfolioData = {
     projects: [
         {
             name: "UMass AI Course Recommender",
-            tech: "Python, SQL, ChatGPT API, HTML, CSS, JavaScript",
+            tech: "Python, pandas, scikit-learn, OpenAI API, React, SQL, HTML, CSS, JavaScript",
             date: "August 2025 – Present",
             desc: [
                 "<strong>Problem:</strong> Students often struggle to identify UMass courses that best fit their interests and goals.",
-                "<strong>Action:</strong> Engineered a data pipeline to scrape and structure 100+ course listings, integrating ChatGPT API to interpret queries and generate personalized recommendations.",
-                "<strong>Result:</strong> Created an interactive, user-friendly dashboard that streamlines course selection and enhances student decision-making."
+                "<strong>Action:</strong> Engineered a recommendation engine that matches students with electives based on prerequisite mapping, semantic syllabus analysis, and user preferences, using vector embeddings and cosine similarity (scikit-learn, pandas) to analyze and cluster 500+ course descriptions. Integrated the OpenAI API to generate personalized course summaries and learning pathway suggestions.",
+                "<strong>Result:</strong> Improved search relevance over traditional keyword filtering and deployed a responsive React frontend where students can filter recommendations by major requirements and credit hours."
             ],
             url: "https://github.com/DesperateEffort18/Course-Recommender"
         },
@@ -43,12 +53,12 @@ export const portfolioData = {
         },
         {
             name: "UMass Lends",
-            tech: "React, Next.js, TypeScript, Supabase, PostgreSQL, CSS, OpenAI API",
+            tech: "React, Next.js, TypeScript, Supabase, PostgreSQL, CSS, Tailwind CSS, React Router, OpenAI API",
             date: "September 2025 – November 2025",
             desc: [
                 "<strong>Problem:</strong> UMass students frequently purchased items they only needed temporarily, leading to unnecessary spending and waste.",
-                "<strong>Action:</strong> Built a secure peer-to-peer lending platform with Supabase authentication, PostgreSQL row-level security, image uploads, real-time messaging, and an AI-powered recommendation system using the OpenAI GPT-4o-mini API to suggest relevant items based on academic events.",
-                "<strong>Result:</strong> Enabled 100+ users to borrow and lend campus items, reduced unnecessary purchases by 35%, and increased user engagement by 20% through a responsive, intuitive frontend."
+                "<strong>Action:</strong> Built a secure peer-to-peer lending platform with Supabase authentication, PostgreSQL row-level security, image uploads, real-time messaging, and an AI-powered recommendation system using the OpenAI GPT-4o-mini API to suggest relevant items based on semester events (midterms, finals, etc.).",
+                "<strong>Result:</strong> Enabled 200+ users to borrow and lend campus items, reduced unnecessary purchases by 35%, and improved session engagement time by 20% through a responsive, intuitive frontend."
             ],
             url: "https://github.com/DesperateEffort18/umass_lends"
         }
@@ -58,12 +68,14 @@ export const portfolioData = {
     leadership: [
         { role: "Project Co-Lead & Newsletter Contributor", org: "CodeCollab", period: "2024 - Present", points: ["Co-led development of student tech projects in collaboration with E-Board members, guiding planning, execution, and team coordination.", "Contributed to CodeCollab's biweekly newsletter by sourcing opportunities, highlighting AI/tech trends, and sharing resources for career growth."] },
         { role: "Member", org: "Massachusetts AI", period: "2025 - Present", points: ["Engaged in machine learning lectures and hands-on projects to deepen technical expertise in AI.", "Participated in AI-focused workshops and collaborative learning sessions."] },
-        { role: "Travel Team Member", org: "UMass Club Tennis", period: "2024 - Present", points: ["Represented UMass in intercollegiate tournaments as part of the Club Tennis travel team.", "Contributed to competitive success through dedicated practice and team collaboration."] }
+        { role: "Secretary & Travel Team Member", org: "UMass Club Tennis", period: "2024 - Present", points: ["Represented UMass in intercollegiate tournaments as part of the Club Tennis travel team.", "Contributed to competitive success through dedicated practice and team collaboration."] }
     ],
     contact: { email: "adityarakshit18@gmail.com", linkedin: "https://www.linkedin.com/in/aditya-rakshit-0b2738296/", github: "https://github.com/DesperateEffort18" },
     skills: {
-        "Languages": ["Java", "Python", "C/C++", "JavaScript", "TypeScript"],
-        "Frameworks": ["React", "Node.js", "Angular"],
+        "Languages": ["Java", "Python", "C/C++", "HTML", "CSS", "JavaScript", "TypeScript"],
+        "Frameworks": ["React", "Next.js", "Node.js", "Angular", "Tailwind CSS"],
+        "Databases": ["Supabase", "PostgreSQL"],
+        "APIs & AI": ["OpenAI GPT APIs", "ChatGPT API", "LangChain"],
         "Developer Tools": ["Git", "VS Code", "Visual Studio", "PyCharm", "IntelliJ", "Eclipse"],
         "Libraries": ["pandas", "NumPy", "OpenCV", "scikit-learn", "TensorFlow", "PyTorch"],
         "Financial & Data Tools": ["Excel (pivot tables, VLOOKUP, macros)", "SQL", "Tableau", "Power BI"],

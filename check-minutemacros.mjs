@@ -1,10 +1,10 @@
 import 'dotenv/config';
 import { Pinecone } from '@pinecone-database/pinecone';
-import { embedText } from './gemini.js';
+import { embedText, PINECONE_NAMESPACE } from './gemini.js';
 
 const pinecone = new Pinecone({ apiKey: process.env.PINECONE_API_KEY });
 const indexName = process.env.PINECONE_INDEX_NAME || 'portfolio-rag';
-const index = pinecone.index(indexName);
+const index = pinecone.index(indexName).namespace(PINECONE_NAMESPACE);
 
 async function check() {
     const query = "MinuteMacros";

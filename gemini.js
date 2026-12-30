@@ -5,6 +5,8 @@ import { GoogleGenAI } from '@google/genai';
 export const CHAT_MODEL = 'gemini-3.5-flash-lite';
 export const EMBEDDING_MODEL = 'gemini-embedding-2';
 export const EMBEDDING_DIMENSIONS = 1024;
+// Separate from the older OpenAI entries in the same Pinecone index.
+export const PINECONE_NAMESPACE = 'gemini';
 
 export const genAI = new GoogleGenAI({ apiKey: process.env.GOOGLE_AI_API_KEY });
 
