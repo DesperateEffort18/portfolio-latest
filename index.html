@@ -216,24 +216,6 @@
                 oscillator.start(audioCtx.currentTime);
                 oscillator.stop(audioCtx.currentTime + duration);
             }
-            function playTypingSound() {
-                if (!soundsReady) return;
-                const oscillator = audioCtx.createOscillator();
-                const gainNode = audioCtx.createGain();
-
-                oscillator.connect(gainNode);
-                gainNode.connect(audioCtx.destination);
-
-                oscillator.type = 'triangle';
-                oscillator.frequency.setValueAtTime(1900, audioCtx.currentTime);
-
-                gainNode.gain.setValueAtTime(0.3, audioCtx.currentTime);
-                gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.05);
-
-                oscillator.start(audioCtx.currentTime);
-                oscillator.stop(audioCtx.currentTime + 0.05);
-            }
-
             terminalEl.addEventListener('click', initAudio, { once: true });
 
             terminalEl.addEventListener('click', (event) => {
@@ -421,6 +403,7 @@
                     const reader = response.body.getReader();
                     const decoder = new TextDecoder();
                     let fullResponseText = "";
+                    let shownText = "";
 
                     while (true) {
                         const { value, done } = await reader.read();
@@ -430,13 +413,8 @@
                         fullResponseText += chunk;
 
                         for (const char of chunk) {
-                            const formattedChar = parseMarkdown(char);
-                            responseTextSpan.innerHTML += formattedChar;
-
-                            if (char.trim() !== '') {
-                                playTypingSound();
-                            }
-
+                            shownText += char;
+                            responseTextSpan.innerHTML = parseMarkdown(shownText);
                             window.scrollTo(0, document.body.scrollHeight);
                             await new Promise(resolve => setTimeout(resolve, 1));
                         }
@@ -451,7 +429,16 @@
                 }
             }
 
-            function parseMarkdown(text) { return text.replace(/\*\*(.*?)\*\*/g, '<span class="command">$1</span>').replace(/\*(.*?)\*/g, '<i>$1</i>').replace(/\n/g, '<br>'); }
+            function parseMarkdown(text) {
+                return text
+                    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+                    .replace(/^(\s*)[*-] /gm, '$1• ')
+                    .replace(/^#{1,6} +(.*)$/gm, '**$1**')
+                    .replace(/\*\*(.+?)\*\*/g, '<span class="command">$1</span>')
+                    .replace(/\*([^*\n]+)\*/g, '<i>$1</i>')
+                    .replace(/\*/g, '') // markers still being typed out
+                    .replace(/\n/g, '<br>');
+            }
 
             inputEl.addEventListener('keydown', (e) => {
                 if (!soundsReady) {
