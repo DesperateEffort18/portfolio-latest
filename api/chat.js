@@ -1,7 +1,7 @@
 // api/chat.js
 import 'dotenv/config';
 import { Pinecone } from '@pinecone-database/pinecone';
-import { genAI, embedText, CHAT_MODEL } from '../gemini.js';
+import { genAI, embedText, withRetry, CHAT_MODEL } from '../gemini.js';
 
 // Validate environment variables
 if (!process.env.PINECONE_API_KEY) {
@@ -55,13 +55,13 @@ export default async function handler(req, res) {
             if (conversationHistory && conversationHistory.length > 0) {
                 const historyText = conversationHistory.map(item => `${item.role}: ${item.text}`).join('\n');
 
-                const rephraseResponse = await genAI.models.generateContent({
+                const rephraseResponse = await withRetry(() => genAI.models.generateContent({
                     model: CHAT_MODEL,
                     contents: `Chat History:\n${historyText}\n\nFollow Up Input: ${prompt}`,
                     config: {
                         systemInstruction: "Given the following conversation history and a follow-up question, rephrase the follow-up question to be a standalone question. Reply with only the rephrased question."
                     }
-                });
+                }));
 
                 const rephrased = rephraseResponse.text?.trim();
                 if (rephrased) {
@@ -73,11 +73,11 @@ export default async function handler(req, res) {
             const embedding = await embedText(standaloneQuestion);
 
             // 3. Retrieve relevant documents from Pinecone
-            const queryResponse = await index.query({
+            const queryResponse = await withRetry(() => index.query({
                 vector: embedding,
-                topK: 15,
+                topK: 25, // enough to cover the whole portfolio (21 chunks)
                 includeMetadata: true,
-            });
+            }));
 
             console.log(`Querying Pinecone for: "${standaloneQuestion}"`);
             console.log(`Found ${queryResponse.matches.length} matches.`);
@@ -109,11 +109,11 @@ export default async function handler(req, res) {
         `;
 
             // 5. Generate and stream the response
-            const stream = await genAI.models.generateContentStream({
+            const stream = await withRetry(() => genAI.models.generateContentStream({
                 model: CHAT_MODEL,
                 contents: standaloneQuestion,
                 config: { systemInstruction: systemPrompt }
-            });
+            }));
 
             res.setHeader('Content-Type', 'text/plain; charset=utf-8');
             res.setHeader('Transfer-Encoding', 'chunked');
