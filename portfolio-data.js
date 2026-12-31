@@ -30,14 +30,15 @@ export const portfolioData = {
     ],
     projects: [
         {
-            name: "UMass AI Course Recommender",
-            tech: "Python, pandas, scikit-learn, OpenAI API, React, SQL, HTML, CSS, JavaScript",
+            name: "UMass Course Recommender",
+            tech: "TypeScript, React, Tailwind CSS, Framer Motion, Python, NumPy",
             date: "August 2025 – Present",
             desc: [
-                "<strong>Problem:</strong> Students often struggle to identify UMass courses that best fit their interests and goals.",
-                "<strong>Action:</strong> Engineered a recommendation engine that matches students with electives based on prerequisite mapping, semantic syllabus analysis, and user preferences, using vector embeddings and cosine similarity (scikit-learn, pandas) to analyze and cluster 500+ course descriptions. Integrated the OpenAI API to generate personalized course summaries and learning pathway suggestions.",
-                "<strong>Result:</strong> Improved search relevance over traditional keyword filtering and deployed a responsive React frontend where students can filter recommendations by major requirements and credit hours."
+                "<strong>Problem:</strong> UMass students have to piece together requirements for their majors, minors and Gen Eds from about 90 differently formatted catalog pages.",
+                "<strong>Action:</strong> Built a degree planner covering 98 majors, 62 minors and 3,941 courses. It reads a student's transcript, matches courses to requirements across programs, and builds a semester plan they can drag around, with live warnings for prerequisites, seasons and credit limits. Search combines BM25 keyword ranking with word embeddings and runs entirely in the browser.",
+                "<strong>Result:</strong> Raised search precision@5 from 22% to 91% over keyword matching on a 36-query benchmark, backed by 309 automated tests, and deployed it on Vercel."
             ],
+            live: "https://umasscourserecommender.vercel.app/",
             url: "https://github.com/DesperateEffort18/Course-Recommender"
         },
         {

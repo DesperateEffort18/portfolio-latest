@@ -279,7 +279,7 @@
                     p.desc.forEach(point => {
                         html += `  - ${point}<br>`;
                     });
-                    html += `  <a href="${p.url}" target="_blank" class="link">View on GitHub -></a>\n\n`;
+                    html += `  ${p.live ? `<a href="${p.live}" target="_blank" class="link">Try it live -></a>  ` : ''}<a href="${p.url}" target="_blank" class="link">View on GitHub -></a>\n\n`;
                 });
                 appendOutput(html.trim());
             }
@@ -647,7 +647,7 @@
                         sections[sectionTitle].forEach(p => {
                             html += `<div class="gui-item"><div class="gui-item-title">${p.name} (<span class="text-sm">${p.tech}</span>)</div><ul>`;
                             p.desc.forEach(d => { html += `<li>${d}</li>`; });
-                            html += `</ul><a href="${p.url}" target="_blank" class="link">View on GitHub -></a></div>`;
+                            html += `</ul>${p.live ? `<a href="${p.live}" target="_blank" class="link">Try it live -></a> &nbsp; ` : ''}<a href="${p.url}" target="_blank" class="link">View on GitHub -></a></div>`;
                         });
                     } else if (sectionTitle === 'Skills') {
                         for (const category in sections[sectionTitle]) {
