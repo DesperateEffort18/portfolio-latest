@@ -36,7 +36,7 @@ export const portfolioData = {
             desc: [
                 "<strong>Problem:</strong> UMass students have to piece together requirements for their majors, minors and Gen Eds from about 90 differently formatted catalog pages.",
                 "<strong>Action:</strong> Built a degree planner covering 98 majors, 62 minors and 3,941 courses. It reads a student's transcript, matches courses to requirements across programs, and builds a semester plan they can drag around, with live warnings for prerequisites, seasons and credit limits. Search combines BM25 keyword ranking with word embeddings and runs entirely in the browser.",
-                "<strong>Result:</strong> Raised search precision@5 from 22% to 91% over keyword matching on a 36-query benchmark, backed by 309 automated tests, and deployed it on Vercel."
+                "<strong>Result:</strong> Raised search precision@5 from 22% to 91% over keyword matching on a 36-query benchmark, backed by 412 automated tests, and deployed it on Vercel."
             ],
             live: "https://umasscourserecommender.vercel.app/",
             url: "https://github.com/DesperateEffort18/Course-Recommender"
